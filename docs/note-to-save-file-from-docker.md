@@ -49,7 +49,7 @@ docker run -it --rm \
   - `<absolute_path_on_host>`: The full path to the `molecular-data` folder created earlier.
   - `<absolute_path_in_container>`: The location inside the container where this folder will be visible. Placing it in the user's home directory makes it easy to find. Example: `/home/user/data` or `/data`.
   - `<gui_connection_settings>`: Environment variables or network settings to connect to the X Window System.
-  - `<image_name>`: The name of the Docker image containing Python Molecular Editor (e.g., `pme-image:latest`).
+  - `<image_name>`: The name of the Docker image containing Python Molecular Editor (e.g., `moleditpy-app`).
 
 ### Step 3: Run Commands by Platform
 
@@ -73,7 +73,7 @@ xhost + $IP
 docker run -it --rm \
   -v ~/Desktop/molecular-data:/data \
   -e DISPLAY=${IP}:0 \
-  pme-image:latest
+  moleditpy-app
 ```
 
 -----
@@ -88,7 +88,7 @@ docker run -it --rm \
   -v /mnt/c/Users/<Your-Username>/Desktop/molecular-data:/data \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
-  pme-image:latest
+  moleditpy-app
 ```
 
 *Note: Replace `<Your-Username>` with your actual Windows username.*
@@ -108,7 +108,7 @@ docker run -it --rm \
   -v ~/Desktop/molecular-data:/data \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
-  pme-image:latest
+  moleditpy-app
 ```
 
 ## 4. Operation Inside the Container
@@ -116,9 +116,9 @@ docker run -it --rm \
 When you start the container using the command above, the Python Molecular Editor GUI will open.
 
 1.  Create or edit a molecular model within the application.
-2.  Select "File" -> "Save As..." from the menu.
+2.  To write coordinates, convert the model to 3D and select "File" -> "Export" -> "3D Formats" -> "XYZ File..." from the menu. To keep an editable project instead, select "File" -> "Save Project As..." (`.pmeprj`).
 3.  When the file save dialog appears, navigate to the mount destination directory specified in the command (in this example, `/data`).
-4.  Save the file with any name (e.g., `caffeine.xyz`).
+4.  Save the file with any name (e.g., `caffeine.xyz` for the XYZ export).
 5.  Once saved, you can verify that the `caffeine.xyz` file has been created inside the `molecular-data` folder on your host PC's desktop.
 
 Even if you exit the container (using the `exit` command or closing the window, which automatically deletes the container due to the `--rm` option), the files on your host PC are completely preserved.
